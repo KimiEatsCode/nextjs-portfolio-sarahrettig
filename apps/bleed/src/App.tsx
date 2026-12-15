@@ -245,9 +245,10 @@ export function App() {
 
   return (
     <div className="app">
-      <a className="skip-link" href="#preview">
-        Skip to preview
+      <a className="skip-link" href="#main">
+        Skip to main content
       </a>
+      <main id="main">
       <header className="masthead">
         <div>
           <p className="kicker">Prepress job ticket</p>
@@ -674,6 +675,7 @@ export function App() {
           </section>
         </div>
       </div>
+      </main>
     </div>
   );
 }
