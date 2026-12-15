@@ -450,6 +450,25 @@ button {
   padding: 0.95rem;
 }
 
+.resolution-report {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.resolution-report.tone-red {
+  color: #b00000;
+}
+
+.resolution-report.tone-orange {
+  color: #c2410c;
+}
+
 .metrics {
   display: grid;
   gap: 0.55rem;

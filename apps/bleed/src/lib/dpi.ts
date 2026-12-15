@@ -1,8 +1,25 @@
 export type DpiBand = "pass" | "warn" | "fail";
+export type DpiOffsetTone = "neutral" | "orange" | "red";
 export type ImageFit = "cover" | "stretch";
 
 export const DPI_PASS = 300;
 export const DPI_WARN = 150;
+export const DPI_OFFSET_ORANGE = 50;
+export const DPI_OFFSET_RED = 100;
+
+export function dpiOffsetTone(dpi: number): DpiOffsetTone {
+  if (!Number.isFinite(dpi) || dpi <= 0) {
+    return "red";
+  }
+  const offset = Math.abs(dpi - DPI_PASS);
+  if (offset >= DPI_OFFSET_RED) {
+    return "red";
+  }
+  if (offset >= DPI_OFFSET_ORANGE) {
+    return "orange";
+  }
+  return "neutral";
+}
 
 export function dpiBand(dpi: number): DpiBand {
   if (!Number.isFinite(dpi) || dpi <= 0) {

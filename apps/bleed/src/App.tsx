@@ -12,6 +12,7 @@ import {
   canvasToPngBlob,
   downloadBlob,
   isAcceptedImage,
+  isFileWithinSizeLimit,
   loadImageBitmap,
   makeDownloadName,
   renderBleedImage,
@@ -21,6 +22,7 @@ import {
   bandDetail,
   bandLabel,
   buildReport,
+  dpiOffsetTone,
   type ImageFit,
   type ResolutionReport,
 } from "./lib/dpi";
@@ -112,6 +114,12 @@ export function App() {
   const openFile = useCallback(
     async (file: File | undefined) => {
       if (!file) {
+        return;
+      }
+      if (!isFileWithinSizeLimit(file)) {
+        setError(
+          "This file is larger than 1 MB. Select an image of 1 MB or less. The app did not load the file.",
+        );
         return;
       }
       if (!isAcceptedImage(file)) {
@@ -277,8 +285,8 @@ export function App() {
           <section className="section" aria-labelledby="image-heading">
             <h3 id="image-heading">1. Image</h3>
             <p className="hint">
-              Select a PNG, JPEG, or WebP file. The app does not change the
-              original file.
+              Select a PNG, JPEG, or WebP file of 1 MB or less. The app does
+              not change the original file.
             </p>
             <input
               id={fileInputId}
@@ -313,7 +321,7 @@ export function App() {
               }}
             >
               <p className="drop-title">Drop an image here, or select a file.</p>
-              <span>PNG, JPEG, or WebP</span>
+              <span>PNG, JPEG, or WebP. Maximum size is 1 MB.</span>
             </label>
             {source ? (
               <p className="filename">
@@ -580,6 +588,14 @@ export function App() {
             </div>
             {report && source ? (
               <div className="stats">
+                <p
+                  className={`resolution-report tone-${dpiOffsetTone(report.trimDpi)}`}
+                >
+                  {formatDpi(report.trimDpi)} DPI at trim
+                  {fit === "stretch"
+                    ? ` (${formatDpi(report.trimDpiX)} × ${formatDpi(report.trimDpiY)})`
+                    : ""}
+                </p>
                 <dl className="metrics">
                   <div className="metric">
                     <dt>Pixel size</dt>

@@ -6,6 +6,7 @@ import {
   buildReport,
   coverDpi,
   dpiBand,
+  dpiOffsetTone,
   isPrintReady,
   outputPixelSize,
   stretchDpi,
@@ -21,6 +22,20 @@ test("dpi bands: pass at 300, warn at 150–299, fail below 150", () => {
   assert.equal(isPrintReady(300), true);
   assert.equal(isPrintReady(299), false);
   assert.equal(bandLabel("pass"), "Pass");
+});
+
+test("DPI offset tone: red at 100 off, orange at 50 off", () => {
+  assert.equal(dpiOffsetTone(300), "neutral");
+  assert.equal(dpiOffsetTone(251), "neutral");
+  assert.equal(dpiOffsetTone(349), "neutral");
+  assert.equal(dpiOffsetTone(250), "orange");
+  assert.equal(dpiOffsetTone(350), "orange");
+  assert.equal(dpiOffsetTone(201), "orange");
+  assert.equal(dpiOffsetTone(399), "orange");
+  assert.equal(dpiOffsetTone(200), "red");
+  assert.equal(dpiOffsetTone(400), "red");
+  assert.equal(dpiOffsetTone(100), "red");
+  assert.equal(dpiOffsetTone(0), "red");
 });
 
 test("4x6 in at 1800×1200 px is 300 DPI", () => {

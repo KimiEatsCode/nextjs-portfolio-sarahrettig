@@ -1,4 +1,7 @@
 import { outputPixelSize, type ImageFit } from "./dpi";
+import { MAX_UPLOAD_BYTES, isFileWithinSizeLimit } from "./upload-limit";
+
+export { MAX_UPLOAD_BYTES, isFileWithinSizeLimit };
 
 export type ExtendMode = "mirror" | "clamp";
 
@@ -307,6 +310,11 @@ export function isAcceptedImage(file: File): boolean {
 }
 
 export async function loadImageBitmap(file: File): Promise<ImageBitmap> {
+  if (!isFileWithinSizeLimit(file)) {
+    throw new Error(
+      "This file is larger than 1 MB. Select an image of 1 MB or less.",
+    );
+  }
   if (!isAcceptedImage(file)) {
     throw new Error("This file type is not supported. Use PNG, JPEG, or WebP.");
   }
