@@ -525,7 +525,7 @@ export function App() {
                         width={Math.max(0, previewLayout.outW - 1)}
                         height={Math.max(0, previewLayout.outH - 1)}
                         fill="none"
-                        stroke="#b00068"
+                        stroke="#5c5c5c"
                         strokeWidth="2"
                         strokeDasharray="8 6"
                         vectorEffect="non-scaling-stroke"
@@ -546,7 +546,7 @@ export function App() {
                         width={trimRect.w}
                         height={trimRect.h}
                         fill="none"
-                        stroke="#006a8e"
+                        stroke="#111111"
                         strokeWidth="2.5"
                         vectorEffect="non-scaling-stroke"
                       />
@@ -718,7 +718,7 @@ function CropMarks({
         <line
           key={`mark-${index}`}
           {...mark}
-          stroke="#1c1610"
+          stroke="#111111"
           strokeWidth="1.75"
           vectorEffect="non-scaling-stroke"
         />
@@ -730,12 +730,12 @@ function CropMarks({
 function EmptyDiagram() {
   return (
     <svg viewBox="0 0 280 200" role="img" aria-label="Diagram of trim and bleed">
-      <rect x="24" y="24" width="232" height="152" fill="#fff" stroke="#b00068" strokeDasharray="6 4" />
-      <rect x="48" y="44" width="184" height="112" fill="#f3d5c7" stroke="#006a8e" strokeWidth="2" />
-      <text x="140" y="102" textAnchor="middle" fill="#1c1610" fontSize="13" fontFamily="Georgia, serif">
+      <rect x="24" y="24" width="232" height="152" fill="#fff" stroke="#5c5c5c" strokeDasharray="6 4" />
+      <rect x="48" y="44" width="184" height="112" fill="#e6e6e6" stroke="#111111" strokeWidth="2" />
+      <text x="140" y="102" textAnchor="middle" fill="#111111" fontSize="13" fontFamily="Georgia, serif">
         Trim
       </text>
-      <text x="140" y="18" textAnchor="middle" fill="#b00068" fontSize="11" fontFamily="ui-monospace, monospace">
+      <text x="140" y="18" textAnchor="middle" fill="#5c5c5c" fontSize="11" fontFamily="ui-monospace, monospace">
         Bleed
       </text>
     </svg>
