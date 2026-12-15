@@ -1,9 +1,11 @@
 import Link from "next/link";
 import React from "react";
 import { RESUME_URL } from "./constants";
+import { CV_RESUME_URL } from "./constants";
 const navigation = [
   { name: "Projects", href: "/projects" },
   { name: "Resume", href: RESUME_URL },
+  { name: "CV", href: CV_RESUME_URL },
   { name: "Contact", href: "/contact" },
 ];
 
