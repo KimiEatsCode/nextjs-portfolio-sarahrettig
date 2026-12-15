@@ -31,6 +31,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# bleed app
+apps/bleed/node_modules
+apps/bleed/dist
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
