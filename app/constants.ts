@@ -2,5 +2,5 @@ export const RESUME_URL =
   "https://drive.google.com/file/d/1abdYB4GqqIz6IY7tYiPe6c8rYuL7Vfhd/view?usp=sharing";
 
   export const CV_RESUME_URL =
-  "https://drive.google.com/file/d/1bdabvlB62nIAougC2kC9yNNpN1nF3DVF/view?usp=sharing";
+  "https://drive.google.com/file/d/10zC0B83eL89GY1waTv5Wd7QJDdlWhlMM/view?usp=sharing";
 
